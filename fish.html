@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Hooked In - Fishing</title>
+    <meta charset="UTF-8">
+    <title>Hooked In - Fish Guide</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="hookedin.css" rel="stylesheet">
 </head>
@@ -9,7 +10,7 @@
 <div id="wrapper">
 <header>
     <div id="logo">
-        <a href="index.html">LOGO</a>
+        <a href="index.html"><img src="images/Logo.png" alt="Hooked In Logo"></a>
     </div>
     <div id="headertext">
         <h1><a href="index.html">Hooked In</a></h1>
@@ -32,90 +33,112 @@
         <li><a href="tips.html">Fishing Tips</a></li>
     </ul>
     <form>
-        <input type="text" placeholder="Search...">
+        <input type="text" placeholder="Search..." aria-label="Search">
         <button type="submit">Search</button>
     </form>
 </nav>
-<div id="hero" class="hero"></div>
-<main>
+<main id="fishpage">
     <div id="content">
         <section id="fishintro">
             <h2>Fishing Guide</h2>
             <div class="fish-intro">
                 <h3>Discover Different Fish Species</h3>
-                <p>Learn about popular fish species, their habitats,
-                typical sizes, and recommended bait for your next
-                fishing adventure.</p>
+                <p>Learn about popular fish species, their habitats, typical sizes, and recommended bait for your next fishing adventure.</p>
             </div>
         </section>
-
         <section id="freshwater">
             <h2>Freshwater Fish Species</h2>
-
             <div class="fish-grid">
                 <div class="fish-item" id="bass">
                     <h3>Largemouth Bass</h3>
+                    <img src="images/Largemouth IMG.jpg" alt="Largemouth bass" class="fish-image">
                     <div class="fish-info">
                         <p><strong>Habitat:</strong> Lakes, ponds, and slow-moving rivers.</p>
                         <p><strong>Typical Size:</strong> 12–20 inches.</p>
                         <p><strong>Recommended Bait:</strong> Plastic worms, crankbaits, and minnows.</p>
                     </div>
+                    <div class="fish-credit">
+                        <a href="https://www.inaturalist.org/photos/463449938">iNaturalist Photo</a> |
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> |
+                        <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/179577975">Source</a>
+                    </div>
                 </div>
-
                 <div class="fish-item" id="catfish">
                     <h3>Channel Catfish</h3>
+                    <img src="images/Catfish IMG.jpg" alt="Channel catfish" class="fish-image">
                     <div class="fish-info">
                         <p><strong>Habitat:</strong> Rivers, lakes, and reservoirs.</p>
                         <p><strong>Typical Size:</strong> 12–24 inches.</p>
                         <p><strong>Recommended Bait:</strong> Chicken liver, cut bait, and nightcrawlers.</p>
                     </div>
+                    <div class="fish-credit">
+                        Photo by USFWS Mountain Prairie | Public Domain |
+                        <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/162865353">Source</a>
+                    </div>
                 </div>
-
                 <div class="fish-item" id="crappie">
                     <h3>White Crappie</h3>
+                    <img src="images/Crappie IMG.jpg" alt="White crappie" class="fish-image">
                     <div class="fish-info">
                         <p><strong>Habitat:</strong> Lakes and areas with submerged brush.</p>
                         <p><strong>Typical Size:</strong> 8–12 inches.</p>
                         <p><strong>Recommended Bait:</strong> Small minnows and jigs.</p>
                     </div>
+                    <div class="fish-credit">
+                        Photo by <a href="https://www.inaturalist.org/photos/381674514">-Rorey-</a> |
+                        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> |
+                        <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/151369035">Source</a>
+                    </div>
                 </div>
-
                 <div class="fish-item" id="trout">
                     <h3>Rainbow Trout</h3>
+                    <img src="images/Trout IMG.jpg" alt="Rainbow trout" class="fish-image">
                     <div class="fish-info">
                         <p><strong>Habitat:</strong> Cool streams, rivers, and lakes.</p>
                         <p><strong>Typical Size:</strong> 10–20 inches.</p>
                         <p><strong>Recommended Bait:</strong> Worms, spinners, and artificial flies.</p>
                     </div>
+                    <div class="fish-credit">
+                        Photo by <a href="http://www.trophyfishingtn.com/coppermine/displayimage.php?album=16&amp;pid=1693#top_display_media">Mike Anderson</a> |
+                        <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> |
+                        <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/30963417">Source</a>
+                    </div>
                 </div>
             </div>
         </section>
-
         <section id="saltwater">
             <h2>Saltwater Fish Species</h2>
-
             <div class="fish-grid">
                 <div class="fish-item" id="redfish">
                     <h3>Red Drum</h3>
+                    <img src="images/Drum IMG.jpg" alt="Red drum, also known as redfish" class="fish-image">
                     <div class="fish-info">
                         <p><strong>Habitat:</strong> Coastal waters, bays, and estuaries.</p>
                         <p><strong>Typical Size:</strong> 18–30 inches.</p>
                         <p><strong>Recommended Bait:</strong> Shrimp, mullet, and crab.</p>
                     </div>
+                    <div class="fish-credit">
+                        Photo by Steve Hillebrand, U.S. Fish and Wildlife Service | Public Domain |
+                        <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/19264911">Source</a>
+                    </div>
                 </div>
-
                 <div class="fish-item" id="flounder">
                     <h3>Southern Flounder</h3>
+                    <img src="images/Flounder IMG.jpg" alt="Southern flounder" class="fish-image">
                     <div class="fish-info">
                         <p><strong>Habitat:</strong> Sandy and muddy coastal bottoms.</p>
                         <p><strong>Typical Size:</strong> 12–24 inches.</p>
                         <p><strong>Recommended Bait:</strong> Live shrimp, mud minnows, and soft plastics.</p>
                     </div>
+                    <div class="fish-credit">
+                        Photo by <a href="http://www.fishbase.se/photos/ThumbnailsSummary.php?Genus=Paralichthys&amp;Species=lethostigma">Mick Johnson</a> |
+                        <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> |
+                        <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/67564455">Source</a>
+                    </div>
                 </div>
             </div>
         </section>
     </div>
-
     <aside id="sidebar">
         <section id="fishcategories">
             <h2>Fish Categories</h2>
@@ -130,22 +153,18 @@
                 <li><a href="#flounder">Southern Flounder</a></li>
             </ul>
         </section>
-
         <section id="featuredfish">
             <h2>Featured Fish</h2>
             <div class="fish-sidebar-content">
                 <h3>Largemouth Bass</h3>
-                <p>One of the most popular freshwater game fish,
-                known for its aggressive strikes and exciting fight.</p>
+                <p>One of the most popular freshwater game fish, known for its aggressive strikes and exciting fight.</p>
                 <a href="#bass">Learn More</a>
             </div>
         </section>
-
         <section id="fishingtip">
             <h2>Fishing Tip</h2>
             <div class="fish-sidebar-content">
-                <p>Choose bait that resembles the natural food
-                of the fish you are targeting.</p>
+                <p>Choose bait that resembles the natural food of the fish you are targeting.</p>
                 <a href="tips.html">View More Fishing Tips</a>
             </div>
         </section>
