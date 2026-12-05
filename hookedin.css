@@ -1,9 +1,6 @@
+/* GLOBAL STYLES */
 * { box-sizing: border-box; }
-body {
-    background-color: #ffffff;
-    color: #30080e;
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0; }
+body { background-color: #ffffff; color: #30080e; font-family: Arial, Helvetica, sans-serif; margin: 0; }
 #wrapper {
     background-color: #ffffff;
     width: 95%;
@@ -12,31 +9,18 @@ body {
     border: 1px solid #30080e;
     box-shadow: 3px 3px 3px #30080e; }
 /* HEADER */
-header {
-    background-color: #ffffff;
-    color: #30080e;
-    display: flex;
-    align-items: center;
-    padding: 1em;
-    gap: 1em; }
+header { display: flex; align-items: center; padding: 1em; gap: 1em; }
 #logo {
     width: 150px;
     height: 100px;
-    border: 1px solid #ff7300;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center; }
+#logo a { display: block; width: 100%; }
+#logo img { display: block; width: 100%; max-height: 100px; object-fit: contain; }
 #headertext { flex: 1; }
-header h1 {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif; }
-header p {
-    font-style: italic;
-    font-size: 1.2em;
-    margin: 5px 0; }
-header a { text-decoration: none; }
-header a:link, header a:visited { color: #30080e; }
-header a:hover { color: #ff7300; }
+header p { font-style: italic; font-size: 1.2em; margin: 5px 0; }
 #social { display: flex; gap: 10px; }
 /* NAVIGATION */
 nav {
@@ -47,38 +31,21 @@ nav {
     align-items: center;
     justify-content: space-between;
     gap: 10px; }
-nav ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: space-around;
-    flex: 1; }
-nav a { text-decoration: none; padding: 8px; }
-nav a:link, nav a:visited { color: #30080e; }
-nav a:hover { color: #ff7300; }
+nav ul { list-style-type: none; margin: 0; padding: 0; display: flex; justify-content: space-around; flex: 1; }
+header a, nav a { text-decoration: none; color: #30080e; }
+header a:hover, nav a:hover { color: #ff7300; }
+nav a { padding: 8px; }
 nav form { display: flex; gap: 5px; }
 nav input { width: 150px; padding: 8px; }
-nav button {
-    padding: 8px;
-    background-color: #eec05d;
-    border: 1px solid #ff7300;
-    color: #30080e;
-    cursor: pointer; }
+nav button { padding: 8px; background-color: #eec05d; border: 1px solid #ff7300; color: #30080e; cursor: pointer; }
 /* MAIN CONTENT */
-main {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 15px;
-    background-color: #ffffff;
-    padding: 10px 20px 20px; }
-#content, #sidebar { min-width: 0; }
-/* SECTIONS */
-section {
-    border: 1px solid #f1b07e;
-    border-radius: 5px;
-    margin-bottom: 15px;
-    padding: 10px; }
+main { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; background-color: #ffffff; padding: 10px 20px 20px; }
+#content, #sidebar, #spotlist { min-width: 0; }
+/* HEADINGS AND SECTIONS */
+h1 { margin: 0; color: #30080e; }
+h2 { color: #ff7300; font-family: Georgia, "Times New Roman", serif; }
+h3 { font-family: Georgia, "Times New Roman", serif; color: #30080e; }
+section { border: 1px solid #f1b07e; border-radius: 5px; margin-bottom: 15px; padding: 10px; }
 section h2 {
     background-color: #ff7300;
     color: #ffffff;
@@ -86,44 +53,54 @@ section h2 {
     margin: -10px -10px 10px;
     padding: 10px;
     font-size: 1.3em; }
-/* HEADINGS */
-h1 { margin: 0; color: #30080e; }
-h2 {
-    color: #ff7300;
-    font-family: Georgia, "Times New Roman", serif; }
-h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    color: #30080e; }
-/* BUTTONS */
-.button {
-    display: block;
+/* SHARED BUTTONS */
+.button, .spot-button, .record-link {
     background-color: #eec05d;
     color: #30080e;
     text-decoration: none;
     text-align: center;
+    border: 1px solid #ff7300; }
+.button {
+    display: block;
     padding: 10px;
     width: 60%;
     margin: 10px auto;
-    border: 1px solid #ff7300;
     border-radius: 5px; }
-.button:hover {
+.spot-button {
+    display: inline-block;
+    font-weight: bold;
+    padding: 9px 15px;
+    border-radius: 4px;
+    white-space: nowrap; }
+.record-link { display: block; border-radius: 4px; padding: 10px; margin-top: 15px; }
+.button:hover, .spot-button:hover, .record-link:hover, .delete-catch:hover, .weather-location button:hover, .clear-catch:hover, .submit-catch:hover {
     background-color: #ff7300;
     color: #ffffff; }
+/* SHARED CONTENT */
+.quicklink-items, .fish-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.quicklink, .fish-item, .record-card {
+    border: 1px solid #f1b07e;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #ffffff; }
+.news-content, .fish-intro { padding: 10px; }
+.news-content h3, .fish-intro h3, .catch-content h3, .fish-sidebar-content h3, .video-content h3 { margin-top: 0; }
+.news-content p, .fish-intro p, .fish-sidebar-content p, #tipspage p, #notablecatches > p { line-height: 1.5; }
+#fishcategories a, .spots-menu-group a { color: #30080e; text-decoration: none; }
+#fishcategories a:hover, .spots-menu-group a:hover { color: #ff7300; text-decoration: underline; }
+/* SHARED ATTRIBUTIONS */
+.featured-catch-credit, .weather-credit, .video-credit, .record-credit {
+    font-size: 10px;
+    color: #755c55;
+    line-height: 1.4; }
+.featured-catch-credit a, .weather-credit a, .video-credit a, .record-credit a, .record-source a { color: #755c55; }
+.featured-catch-credit a:hover, .weather-credit a:hover, .video-credit a:hover, .record-credit a:hover, .record-source a:hover { color: #ff7300; }
 /* HOME PAGE - WELCOME */
 .welcome-content { padding: 20px; text-align: center; }
 .welcome-content h3 { margin: 0 0 12px; }
 .welcome-content p { margin: 0 0 18px; line-height: 1.5; }
 /* HOME PAGE - QUICK LINKS */
-.quicklink-items {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px; }
-.quicklink {
-    border: 1px solid #f1b07e;
-    border-radius: 4px;
-    overflow: hidden;
-    text-align: center;
-    background-color: #ffffff; }
+.quicklink { text-align: center; }
 .quicklink a {
     display: block;
     background-color: #f1b07e;
@@ -131,95 +108,134 @@ h3 {
     font-weight: bold;
     text-decoration: none;
     padding: 10px; }
-.quicklink a:hover {
-    background-color: #ff7300;
-    color: #ffffff; }
-.quicklink p { padding: 12px; margin: 0; line-height: 1.5; }
+.quicklink a:hover { background-color: #ff7300; color: #ffffff; }
+.quicklink p { padding: 10px 8px 5px; margin: 0; line-height: 1.5; }
 .quicklink:last-child { grid-column: 1 / -1; }
-/* HOME PAGE - LATEST NEWS */
-.news-content { padding: 10px; }
-.news-content h3 { margin-top: 0; }
-.news-content p { line-height: 1.5; }
-/* HOME PAGE - CURRENT WEATHER */
-#weatherbox { text-align: center; }
-.weather-content { padding: 15px; }
-.weather-content h3 {
-    font-size: 2.5em;
-    margin: 0 0 10px;
-    color: #ff7300; }
-/* HOME PAGE - WEATHER AND CATCH DETAILS */
-.home-details {
-    border-top: 1px solid #f1b07e;
-    margin: 15px 0;
-    padding-top: 10px; }
-.home-details p {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 10px 0;
-    text-align: left; }
-/* HOME PAGE - RECENT CATCH */
-#recentcatch { text-align: center; }
-.catch-content { padding: 15px; }
-.catch-content h3 { margin-top: 0; }
-/* FISHING GUIDE - INTRODUCTION */
-.fish-intro { padding: 10px; }
-.fish-intro h3 { margin-top: 0; }
-.fish-intro p { line-height: 1.5; }
-/* FISHING GUIDE - SPECIES */
-.fish-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px; }
-.fish-item {
+.quicklink img { display: block; width: 100%; height: 180px; object-fit: cover; object-position: center; }
+.quicklink:last-child img { height: 220px; }
+.quicklink-credit {
+    font-size: 10px;
+    padding: 4px 8px 8px;
+    line-height: 1.4;
+    color: #755c55;
+    background-color: #ffffff; }
+.quicklink .quicklink-credit a {
+    display: inline;
+    background-color: transparent;
+    color: #755c55;
+    font-weight: normal;
+    text-decoration: underline;
+    padding: 0; }
+.quicklink .quicklink-credit a:hover { background-color: transparent; color: #ff7300; }
+/* HOME PAGE - WEATHER AND FEATURED CATCH */
+#weatherbox, #recentcatch { text-align: center; }
+.weather-content, .catch-content { padding: 15px; }
+.weather-content h3 { font-size: 2.5em; margin: 0 0 10px; color: #ff7300; }
+.home-details { border-top: 1px solid #f1b07e; margin: 15px 0; padding-top: 10px; }
+.home-details p { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0; text-align: left; }
+.featured-catch-image {
+    display: block;
+    width: 100%;
+    height: auto;
     border: 1px solid #f1b07e;
     border-radius: 4px;
+    margin: 10px 0; }
+.featured-catch-credit { margin-top: 10px; }
+/* FISHING SPOTS - LAYOUT */
+#spotspage { grid-template-columns: 1fr 3fr; align-items: start; }
+#spotsintro { grid-column: 1 / -1; background-color: #ff7300; color: #ffffff; padding: 15px; border-radius: 5px; }
+#spotsintro h2 { color: #ffffff; font-family: Arial, Helvetica, sans-serif; margin: 0 0 8px; }
+#spotsintro p, #catchesintro p { margin: 0; }
+/* FISHING SPOTS - SIDEBAR */
+#spotsmenu {
+    background-color: #fff5ed;
+    border: 1px solid #f1b07e;
+    border-radius: 5px;
     overflow: hidden;
-    background-color: #ffffff; }
-.fish-item h3 {
+    min-width: 0; }
+#spotsmenu h2 {
     background-color: #f1b07e;
     color: #30080e;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.2em;
     margin: 0;
-    padding: 10px;
-    font-size: 18px; }
-.fish-info { padding: 12px; }
-.fish-info p { margin: 0 0 12px; line-height: 1.5; }
-.fish-info p:last-child { margin-bottom: 0; }
-/* FISHING GUIDE - CATEGORIES */
-#fishcategories h2, #featuredfish h2, #fishingtip h2 {
-    text-align: center; }
-#fishcategories ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 5px 10px; }
-#fishcategories li {
-    padding: 8px 0;
-    border-bottom: 1px solid #f1b07e; }
-#fishcategories li:last-child { border-bottom: none; }
-#fishcategories a { color: #30080e; text-decoration: none; }
-#fishcategories a:hover {
-    color: #ff7300;
-    text-decoration: underline; }
-/* FISHING GUIDE - FEATURED FISH AND TIPS */
-.fish-sidebar-content { padding: 10px; text-align: center; }
-.fish-sidebar-content h3 { margin-top: 0; }
-.fish-sidebar-content p { line-height: 1.5; }
-/* FOOTER */
-footer {
-    font-size: 90%;
-    font-style: italic;
-    text-align: center;
-    font-family: Georgia, "Times New Roman", serif;
-    padding: 2em;
-    background-color: #ffffff;
-    border-top: 1px solid #ff7300; }
-footer a { color: #ff7300; padding: 5px; }
-footer p { margin-bottom: 0; color: #30080e;}
+    padding: 12px; }
+.spots-menu-group { padding: 12px; border-bottom: 1px solid #f1b07e; }
+.spots-menu-group:last-child { border-bottom: none; }
+.spots-menu-group h3 { font-size: 1.1em; margin: 0 0 8px; }
+.spots-menu-group ul { list-style-type: none; margin: 0; padding: 0; }
+.spots-menu-group li { padding: 6px 0; }
+/* FISHING SPOTS - DESTINATIONS */
+#spotlist section { border: none; padding: 0; margin: 0 0 15px; }
+#spotlist section:last-child { margin-bottom: 0; }
+#spotlist section h2, #catchjournal h2 { margin: 0 0 10px; border-radius: 4px; }
+.spot-item {
+    display: flow-root;
+    border: 1px solid #f1b07e;
+    border-left: 4px solid #ff7300;
+    border-radius: 4px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: #ffffff; }
+.spot-item:last-child { margin-bottom: 0; }
+.spot-item:hover { background-color: #fff5ed; }
+.spot-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f1b07e;
+    padding-bottom: 8px;
+    margin-bottom: 8px; }
+.spot-heading h3 { font-size: 1.3em; margin: 0 0 4px; }
+.spot-item p, .journal-content p { margin: 6px 0; line-height: 1.4; }
+.spot-item .spot-location { color: #755c55; font-style: italic; font-size: 0.9em; margin: 0; }
+/* FISHING SPOTS - PHOTOGRAPHS */
+.spot-photo { float: left; width: 30%; margin: 0 15px 0 0; }
+.spot-photo img { width: 100%; height: 160px; object-fit: cover; border: 1px solid #f1b07e; border-radius: 4px; }
+.spot-photo figcaption { font-size: 0.8em; text-align: center; padding: 4px 0; line-height: 1.4; }
+.spot-photo a { color: #30080e; }
+.spot-photo a:hover { color: #ff7300; }
+/* FISHING SPOTS AND CATCH REPORTS - REMINDERS */
+#spotsreminder, #responsiblefishing { text-align: center; background-color: #fff5ed; margin-bottom: 0; }
+#spotsreminder { grid-column: 1 / -1; }
+#spotsreminder p, #responsiblefishing p { margin: 10px 0; }
+#spotsreminder a, #responsiblefishing a { color: #30080e; padding: 5px; }
+#spotsreminder a:hover, #responsiblefishing a:hover { color: #ff7300; }
 /* WEATHER PAGE - INTRODUCTION */
 .weather-intro { padding: 5px; }
 .weather-intro h3 { margin: 0 0 8px; }
 .weather-intro p { margin: 5px 0; line-height: 1.4; }
-/* WEATHER PAGE - CURRENT TEMPERATURE */
+/* WEATHER PAGE - LOCATION SELECTOR */
+.weather-location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin: 12px 0 8px;
+    background-color: #fff5ed;
+    border: 1px solid #f1b07e;
+    border-radius: 4px; }
+.weather-location label { font-weight: bold; white-space: nowrap; }
+.weather-location select {
+    flex: 1;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #f1b07e;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #30080e;
+    font-size: 1em; }
+.weather-location button {
+    padding: 9px 15px;
+    background-color: #eec05d;
+    border: 1px solid #ff7300;
+    border-radius: 4px;
+    color: #30080e;
+    font-weight: bold;
+    cursor: pointer; }
+#weather-status { font-size: 0.8em; font-style: italic; color: #755c55; margin: 8px 0 0; }
+/* WEATHER PAGE - CURRENT CONDITIONS */
 .current-temperature {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -230,61 +246,176 @@ footer p { margin-bottom: 0; color: #30080e;}
     border: 1px solid #f1b07e;
     border-radius: 4px; }
 .current-temperature p { margin: 4px 0; }
-.current-temperature h3 {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    font-size: 3em;
-    color: #ff7300;
-    margin: 0; }
-/* WEATHER PAGE - CONDITIONS GRID */
-.weather-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px; }
-.weather-item {
-    border: 1px solid #f1b07e;
-    border-radius: 4px;
-    overflow: hidden;
-    text-align: center; }
+.current-temperature h3 { grid-column: 2; grid-row: 1 / 3; font-size: 3em; color: #ff7300; margin: 0; }
+.weather-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.weather-item { border: 1px solid #f1b07e; border-radius: 4px; overflow: hidden; text-align: center; }
 .weather-item h3 {
     background-color: #f1b07e;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1em;
     margin: 0;
     padding: 8px; }
-.weather-item p {
-    font-size: 1.2em;
-    font-weight: bold;
-    margin: 0;
-    padding: 12px; }
-/* WEATHER PAGE - FORECAST TABLE */
-.forecast-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: center; }
-.forecast-table th {
-    background-color: #f1b07e;
-    color: #30080e; }
-.forecast-table th, .forecast-table td {
-    border: 1px solid #f1b07e;
-    padding: 10px; }
-.forecast-table tbody tr:nth-child(even) {
-    background-color: #fff5ed; }
-.forecast-table tbody tr:hover {
-    background-color: #fce4d2; }
+.weather-item p { font-size: 1.2em; font-weight: bold; margin: 0; padding: 12px; }
+/* WEATHER PAGE - FORECAST */
+.forecast-table { width: 100%; border-collapse: collapse; text-align: center; }
+.forecast-table th { background-color: #f1b07e; color: #30080e; }
+.forecast-table th, .forecast-table td { border: 1px solid #f1b07e; padding: 10px; }
+.forecast-table tbody tr:nth-child(even) { background-color: #fff5ed; }
+.forecast-table tbody tr:hover { background-color: #fce4d2; }
+.weather-credit { text-align: center; margin: 10px 0 0; }
 /* WEATHER PAGE - SIDEBAR */
-#fishingconditions, #besttimes, #weathersafety {
-    text-align: center; }
+#fishingconditions, #besttimes, #weathersafety { text-align: center; }
 .weather-sidebar-content { padding: 5px; }
 .weather-sidebar-content h3 { margin: 5px 0; }
-.weather-sidebar-content p {
-    margin: 8px 0;
-    line-height: 1.4; }
-.weather-sidebar-content hr {
-    border: 0;
+.weather-sidebar-content p { margin: 8px 0; line-height: 1.4; }
+.weather-sidebar-content hr { border: 0; border-top: 1px solid #f1b07e; margin: 10px 0; }
+.weather-sidebar-content .home-details { margin: 10px 0; padding-top: 5px; }
+.weather-sidebar-content .home-details p { margin: 8px 0; }
+/* FISH GUIDE - SPECIES */
+.fish-item, .record-card { display: flex; flex-direction: column; }
+.fish-item h3 { background-color: #f1b07e; color: #30080e; margin: 0; padding: 10px; font-size: 18px; }
+.fish-image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f1b07e; }
+.fish-info { padding: 12px; flex: 1; }
+.fish-info p { margin: 0 0 12px; line-height: 1.5; }
+.fish-info p:last-child { margin-bottom: 0; }
+.fish-credit {
+    font-size: 10px;
+    color: #755c55;
+    text-align: center;
+    line-height: 1.4;
+    padding: 6px 10px 10px;
+    background-color: #ffffff; }
+.fish-credit a { color: #755c55; font-weight: normal; text-decoration: underline; }
+.fish-credit a:hover { color: #ff7300; }
+/* FISH GUIDE - SIDEBAR */
+#fishcategories h2, #featuredfish h2, #fishingtip h2 { text-align: center; }
+#fishcategories ul { list-style-type: none; margin: 0; padding: 5px 10px; }
+#fishcategories li { padding: 8px 0; border-bottom: 1px solid #f1b07e; }
+#fishcategories li:last-child { border-bottom: none; }
+.fish-sidebar-content { padding: 10px; text-align: center; }
+/* CATCH REPORTS - LAYOUT */
+#catchespage { display: block; padding: 15px 20px 20px; }
+#catchesintro { text-align: center; padding: 10px; margin-bottom: 15px; }
+#catchesintro h2 { font-size: 2em; margin: 0 0 8px; }
+/* CATCH REPORTS - SUBMISSION FORM */
+#submitcatch { background-color: #fff5ed; }
+#catchform { padding: 5px; }
+.catch-form-grid, .record-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.catch-field { display: flex; flex-direction: column; gap: 6px; }
+.catch-field label { font-weight: bold; font-size: 0.95em; }
+.catch-field input, .catch-field select, .catch-field textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #f1b07e;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #30080e;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1em; }
+.catch-field input:focus, .catch-field select:focus, .catch-field textarea:focus { outline: 2px solid #ff7300; }
+.catch-description { grid-column: 1 / -1; }
+.catch-description textarea { resize: vertical; }
+.catch-form-note { font-size: 0.85em; font-style: italic; margin: 12px 0; }
+#catch-status { font-size: 0.9em; font-weight: bold; color: #30080e; margin: 10px 0; }
+#catch-status:empty { display: none; }
+/* CATCH REPORTS - FORM BUTTONS */
+.catch-form-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+.clear-catch, .submit-catch {
+    padding: 10px 20px;
+    border: 1px solid #ff7300;
+    border-radius: 4px;
+    color: #30080e;
+    font-weight: bold;
+    cursor: pointer; }
+.clear-catch { background-color: #ffffff; }
+.submit-catch { background-color: #eec05d; }
+/* CATCH REPORTS - JOURNAL */
+#catchjournal { border: none; padding: 0; }
+.journal-note { font-size: 0.9em; font-style: italic; margin: 10px 0; }
+#empty-journal {
+    text-align: center;
+    background-color: #fff5ed;
+    border: 1px dashed #f1b07e;
+    border-radius: 4px;
+    padding: 25px;
+    margin: 0;
+    color: #755c55; }
+.journal-entry { display: grid; grid-template-columns: 85px minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+.journal-entry:last-child { margin-bottom: 0; }
+.journal-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff5ed;
+    border: 1px solid #f1b07e;
+    border-radius: 4px;
+    padding: 10px; }
+.journal-date strong { font-size: 2.2em; color: #ff7300; }
+.journal-date span { font-size: 0.9em; font-weight: bold; }
+.journal-content { border: 1px solid #f1b07e; border-radius: 4px; padding: 12px 15px; }
+.journal-content h3 { font-size: 1.3em; margin: 0 0 5px; }
+.journal-content .journal-author { font-style: italic; font-size: 0.9em; color: #755c55; }
+.journal-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    background-color: #fff5ed;
     border-top: 1px solid #f1b07e;
+    border-bottom: 1px solid #f1b07e;
+    padding: 8px 10px;
     margin: 10px 0; }
-.weather-sidebar-content .home-details {
-    margin: 10px 0;
-    padding-top: 5px; }
-.weather-sidebar-content .home-details p {margin: 8px 0; }
+.journal-details p { font-size: 0.9em; margin: 0; }
+.journal-content:hover { border-color: #ff7300; }
+.delete-catch {
+    background-color: #ffffff;
+    color: #30080e;
+    border: 1px solid #f1b07e;
+    border-radius: 4px;
+    padding: 7px 12px;
+    margin-top: 10px;
+    cursor: pointer; }
+/* CATCH REPORTS - NOTABLE CATCHES */
+.record-card h3 { background-color: #f1b07e; text-align: center; padding: 12px; margin: 0; }
+.record-card img { display: block; width: 100%; height: 180px; object-fit: cover; }
+.record-info { padding: 15px; flex: 1; }
+.record-info .record-weight {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ff7300;
+    text-align: center;
+    margin: 0; }
+.record-info h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    font-size: 1.2em;
+    margin: 5px 0 15px; }
+.record-info p { margin: 8px 0; line-height: 1.4; }
+.record-credit { text-align: center; padding: 8px 10px; }
+.record-source { font-size: 0.8em; color: #755c55; text-align: center; margin: 15px 0 0; }
+/* FISHING TIPS - VIDEO */
+.video-content { padding: 10px; text-align: center; }
+.video-content video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #f1b07e;
+    border-radius: 4px;
+    background-color: #000000; }
+/* FOOTER */
+footer {
+    font-size: 90%;
+    font-style: italic;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    padding: 2em;
+    background-color: #ffffff;
+    border-top: 1px solid #ff7300; }
+footer a { color: #ff7300; padding: 5px; }
+footer p { margin-bottom: 0; color: #30080e; }
